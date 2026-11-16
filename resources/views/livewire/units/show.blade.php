@@ -109,6 +109,11 @@
             @endforelse
         </div>
 
+        <a href="{{ route('units.statement', $unit) }}" wire:navigate
+           class="flex h-12 items-center justify-center gap-1.5 rounded-[13px] border border-[#5b5bd6] bg-white text-[15px] font-bold text-[#5b5bd6]">
+            <span class="text-[16px]">🧾</span> صورت‌حساب واحد (با فیلتر تاریخ)
+        </a>
+
         <button wire:click="openPayment" type="button" class="h-12 rounded-[13px] bg-[#5b5bd6] text-[15px] font-bold text-white">ثبت پرداخت برای این واحد</button>
     </div>
 

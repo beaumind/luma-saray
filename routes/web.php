@@ -17,6 +17,7 @@ use App\Livewire\Residents\Index as ResidentsIndex;
 use App\Livewire\Settings\Index as SettingsIndex;
 use App\Livewire\Units\Index as UnitsIndex;
 use App\Livewire\Units\Show as UnitsShow;
+use App\Livewire\Units\Statement as UnitsStatement;
 use App\Livewire\Users\Index as UsersIndex;
 use Illuminate\Support\Facades\Route;
 
@@ -47,6 +48,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/units/export/excel', [RosterExportController::class, 'unitsExcel'])->name('units.export.excel');
     Route::get('/units/export/pdf', [RosterExportController::class, 'unitsPdf'])->name('units.export.pdf');
     Route::get('/units/{unit}', UnitsShow::class)->name('units.show');
+    Route::get('/units/{unit}/statement', UnitsStatement::class)->name('units.statement');
 
     Route::get('/residents', ResidentsIndex::class)->name('residents.index');
     Route::get('/residents/export/excel', [RosterExportController::class, 'residentsExcel'])->name('residents.export.excel');
