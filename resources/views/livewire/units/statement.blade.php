@@ -39,7 +39,7 @@
                 </div>
                 <div class="mt-1 text-[11.5px] text-[#71717a]">
                     {{ $unit->building->name }} ·
-                    @if($from){{ Fmt::fa($from) }}@else از ابتدا @endif تا {{ Fmt::fa($to) }}
+                    @if($from){{ Fmt::fa($from) }}@else از ابتدا @endif تا @if($to){{ Fmt::fa($to) }}@else کنون @endif
                 </div>
             </div>
 
@@ -83,8 +83,8 @@
                                 <tr @if($r['kind']==='carry') style="background:#fffbf2" @endif>
                                     <td class="whitespace-nowrap border-b border-[#f4f4f5] px-3.5 py-2.5 text-[11.5px] font-medium text-[#71717a]">{{ Fmt::fa($r['date']) }}</td>
                                     <td class="border-b border-[#f4f4f5] px-3.5 py-2.5 font-medium text-[#18181b]">
-                                        {{ $r['title'] }}
-                                        <span class="mr-1.5 inline-block rounded-full px-2 py-[2px] text-[9.5px] font-bold align-middle" style="background:{{ $c['bg'] }};color:{{ $c['fg'] }}">{{ $c['label'] }}</span>
+                                        <div class="leading-5">{{ $r['title'] }}</div>
+                                        <span class="mt-1 inline-block rounded-full px-2 py-[2px] text-[9.5px] font-bold" style="background:{{ $c['bg'] }};color:{{ $c['fg'] }}">{{ $c['label'] }}</span>
                                     </td>
                                     <td class="whitespace-nowrap border-b border-[#f4f4f5] px-3.5 py-2.5 text-left font-bold tabular-nums {{ ($r['kind']==='carry' && $r['amount']<0) ? 'text-[#16a34a]' : 'text-[#18181b]' }}">
                                         {{ Fmt::money($r['amount']) }}@if($r['kind']==='carry' && $r['amount']<0) <span class="text-[9.5px] font-semibold">بستانکار</span>@endif
@@ -139,10 +139,10 @@
             </div>
         </div>
 
-        {{-- Image export --}}
-        <button type="button" onclick="exportReportImage('#unit-statement','statement-unit-{{ Fmt::fa($unit->number) }}.png')"
-                class="flex h-11 items-center justify-center gap-1.5 rounded-[12px] border border-[#ececef] bg-white text-[13px] font-bold text-[#3f3f46]">
-            <span class="text-[15px]">⬇</span> دریافت تصویر صورت‌حساب
-        </button>
+        {{-- PDF export (server-rendered — correct Persian/RTL) --}}
+        <a href="{{ route('units.statement.export.pdf', ['unit' => $unit, 'from' => $from, 'to' => $to]) }}" target="_blank"
+           class="flex h-11 items-center justify-center gap-1.5 rounded-[12px] bg-[#5b5bd6] text-[14px] font-bold text-white">
+            <span class="text-[15px]">⬇</span> دریافت صورت‌حساب (PDF)
+        </a>
     </div>
 </div>

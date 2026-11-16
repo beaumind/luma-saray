@@ -3,6 +3,7 @@
 use App\Http\Controllers\LedgerExportController;
 use App\Http\Controllers\ReportExportController;
 use App\Http\Controllers\RosterExportController;
+use App\Http\Controllers\UnitStatementExportController;
 use App\Http\Controllers\UploadController;
 use App\Livewire\Auth\Login;
 use App\Livewire\Auth\Register;
@@ -49,6 +50,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/units/export/pdf', [RosterExportController::class, 'unitsPdf'])->name('units.export.pdf');
     Route::get('/units/{unit}', UnitsShow::class)->name('units.show');
     Route::get('/units/{unit}/statement', UnitsStatement::class)->name('units.statement');
+    Route::get('/units/{unit}/statement/export/pdf', [UnitStatementExportController::class, 'pdf'])->name('units.statement.export.pdf');
 
     Route::get('/residents', ResidentsIndex::class)->name('residents.index');
     Route::get('/residents/export/excel', [RosterExportController::class, 'residentsExcel'])->name('residents.export.excel');
