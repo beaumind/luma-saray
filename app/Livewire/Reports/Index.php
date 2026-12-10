@@ -112,7 +112,7 @@ class Index extends Component
         return match ($this->periodType) {
             'monthly' => [3 => '۳ ماه', 6 => '۶ ماه', 12 => '۱۲ ماه'],
             'yearly' => [1 => '۱ سال', 2 => '۲ سال'],
-            default => [1 => '۱ فصل', 2 => '۲ فصل', 4 => '۴ فصل'],
+            default => [1 => '۱ فصل', 2 => '۲ فصل', 3 => '۳ فصل', 4 => '۴ فصل'],
         };
     }
 }
